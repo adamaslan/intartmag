@@ -129,20 +129,41 @@ Never retry a publish automatically — a failed or uncertain attempt may alread
 
 # Part 2 — Instagram Story
 
-## Step 5 — Post a Story with the same tags
+## Step 5 — Post a Story with the same tags (template, approved 2026-12-29)
 
-1. Use the same artwork photo.
-2. Add a short text overlay, e.g.:
+Use the saved template — do not redesign it each time:
+`intartmag-story-template.py` (next to this file; also in `adamaslan/intartmag`).
 
-   ```text
-   A penguin in Miami
-   John Baldessari, Penguin, 2018
-   Art Basel Miami Beach
-   ```
+```bash
+python3 intartmag-story-template.py ARTWORK.jpg OUT.jpg \
+  "<Hook line>" "<Artist> — <Title> (<Year>) · <Fair>" @tag1 @tag2 ...
+```
 
-3. Add a **mention sticker for every verified tag** from Step 3, stacked where they do not cover the artwork.
-4. Render a draft, show it to Adam, and get approval before publishing.
-5. Publish, then send Adam the live Story link.
+Template spec (from Adam's 2026-12-29 revisions on *66 Books*):
+
+- 1080×1920 canvas; blurred, darkened artwork as background; artwork centered, not covered by text.
+- **Top:** exactly two wide lines, black text on white pills, fully visible:
+  hook line, then `Artist — Title (Year) · Fair`. Fewer lines, wider captions.
+- **Bottom:** every verified tag from Step 3, same white-pill/black-text style as the top
+  (top and bottom match), black `@` (never orange), clean and ~33% smaller than native
+  mention stickers. Keep all tags — do not trim to fewer.
+- **No site/link tag** unless Adam asks for one.
+- Note: at this size tags are printed on the image, not tappable mention stickers
+  (the CLI locks native mention scale to 1). All tags remain tappable photo tags +
+  caption mentions in the feed post. If Adam wants tappable Story mentions instead,
+  use native `monotone` mention stickers (black @) and accept the larger size.
+
+### Reproduction prompt
+
+> Make the @intartmag Story from the template in
+> `intartmag-article-post-story-workflow.md` Part 2: run
+> `intartmag-story-template.py` with the edited artwork photo, a one-line hook,
+> `Artist — Title (Year) · Fair`, and every verified tag. Two wide white pills
+> on top, smaller matching white tag pills with black @ at the bottom, no site
+> tag. Show me the draft before scheduling/publishing.
+
+1. Render the draft with the template, show it to Adam, get approval.
+2. Publish/schedule at the time Adam set, then send him the live Story link.
 
 ---
 
